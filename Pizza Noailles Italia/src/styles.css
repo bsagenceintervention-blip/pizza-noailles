@@ -1,0 +1,136 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-italy-green: var(--italy-green);
+  --color-italy-red: var(--italy-red);
+  --color-cream: var(--cream);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --font-display: "Bebas Neue", sans-serif;
+  --font-body: "Barlow", sans-serif;
+  --font-script: "Caveat", cursive;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Ardoise noire / gris foncé */
+  --background: oklch(0.17 0.005 270);
+  --foreground: oklch(0.95 0.01 85);
+  --card: oklch(0.22 0.006 270);
+  --card-foreground: oklch(0.95 0.01 85);
+  --popover: oklch(0.2 0.006 270);
+  --popover-foreground: oklch(0.95 0.01 85);
+
+  /* Or */
+  --primary: oklch(0.78 0.115 85);
+  --primary-foreground: oklch(0.18 0.02 85);
+  --gold: oklch(0.78 0.115 85);
+  --gold-soft: oklch(0.87 0.08 90);
+
+  /* Italie */
+  --italy-green: oklch(0.62 0.14 150);
+  --italy-red: oklch(0.58 0.2 27);
+
+  --cream: oklch(0.93 0.02 90);
+  --surface: oklch(0.2 0.006 270);
+  --surface-raised: oklch(0.26 0.007 270);
+
+  --secondary: oklch(0.26 0.007 270);
+  --secondary-foreground: oklch(0.95 0.01 85);
+  --muted: oklch(0.26 0.007 270);
+  --muted-foreground: oklch(0.68 0.015 85);
+  --accent: oklch(0.62 0.14 150);
+  --accent-foreground: oklch(0.97 0.01 85);
+  --destructive: oklch(0.58 0.2 27);
+  --destructive-foreground: oklch(0.97 0.01 85);
+  --border: oklch(0.32 0.01 85 / 45%);
+  --input: oklch(0.32 0.01 85 / 45%);
+  --ring: oklch(0.78 0.115 85);
+
+  --gradient-gold: linear-gradient(
+    120deg,
+    oklch(0.66 0.11 80),
+    oklch(0.85 0.1 90),
+    oklch(0.66 0.11 80)
+  );
+  --shadow-glow: 0 0 40px -10px oklch(0.78 0.115 85 / 35%);
+  --texture-chalk: radial-gradient(
+      ellipse at 20% 10%,
+      oklch(1 0 0 / 3%) 0%,
+      transparent 55%
+    ),
+    radial-gradient(ellipse at 85% 90%, oklch(1 0 0 / 2.5%) 0%, transparent 50%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    background-image: var(--texture-chalk);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+  }
+}
+
+@utility text-gradient-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility tricolore-bar {
+  background: linear-gradient(
+    90deg,
+    var(--italy-green) 0 33.3%,
+    var(--cream) 33.3% 66.6%,
+    var(--italy-red) 66.6% 100%
+  );
+}
+
+@utility card-slate {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
